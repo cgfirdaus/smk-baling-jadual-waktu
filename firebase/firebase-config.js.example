@@ -1,0 +1,9 @@
+// Salin fail ini sebagai firebase-config.js dan isi nilai daripada Firebase Console.
+export const firebaseConfig = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ID-PROJEK.firebaseapp.com",
+  projectId: "ID-PROJEK",
+  storageBucket: "ID-PROJEK.firebasestorage.app",
+  messagingSenderId: "ISI_SENDER_ID",
+  appId: "ISI_APP_ID"
+};

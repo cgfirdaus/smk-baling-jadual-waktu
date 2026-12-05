@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function approved() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && myProfile().status == 'approved';
+    }
+    function admin() { return approved() && myProfile().role == 'admin'; }
+
+    match /users/{uid} {
+      // Pengguna boleh membaca profil sendiri; pentadbir boleh menyemak semua permohonan.
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      // Akaun baru hanya boleh mendaftarkan dirinya sebagai pending teacher.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role == 'teacher';
+      // Hanya pentadbir boleh meluluskan, menolak atau menukar peranan.
+      allow update, delete: if admin();
+    }
+
+    match /schoolData/{schoolId}/{group}/{recordId} {
+      allow read: if approved();
+      allow create, update, delete: if admin();
+    }
+  }
+}

@@ -9,20 +9,47 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    [hidden]{display:none!important}
+    .auth-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#edf4fb,#f8fafc)}
+    .auth-card{width:min(430px,100%);background:#fff;border:1px solid #e5eaf0;border-radius:18px;padding:34px;box-shadow:0 18px 60px #123b6818;text-align:center}
+    .auth-mark{margin:0 auto 20px;background:#123b68;color:#fff;width:54px;height:54px;border-radius:14px}
+    .auth-card h1{font-size:26px;margin:0 0 10px;color:#182536}
+    .auth-card .muted{line-height:1.7}
+    .auth-button{width:100%;margin-top:24px;padding:14px}
+    .auth-message{font-size:12px;color:#64748b;line-height:1.6;margin:16px 0 0}
+    .user-badge{font-size:11px;color:#dce9f7;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .row-actions .approve{color:#087443;border-color:#b9e3cd}
+    .row-actions .reject{color:#a33;border-color:#f0c5c5}
+    @media(max-width:800px){.user-badge{display:none}.auth-card{padding:26px}}
+  </style>
 </head>
 <body>
-  <header class="topbar">
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="brand-mark auth-mark">JW</div>
+      <p class="eyebrow">SMK BALING · SESI 2027</p>
+      <h1>Sistem Jadual Waktu</h1>
+      <p class="muted">Log masuk menggunakan akaun Google yang telah diluluskan oleh pentadbir sekolah.</p>
+      <button id="googleSignIn" class="btn btn-primary auth-button">Teruskan dengan Google</button>
+      <p id="authMessage" class="auth-message">Sila log masuk untuk meneruskan.</p>
+    </div>
+  </section>
+
+  <header class="topbar" id="appTopbar" hidden>
     <div class="brand">
       <div class="brand-mark">JW</div>
       <div><strong>JADUAL WAKTU SMK BALING</strong><small>Pengurusan sesi 2027</small></div>
     </div>
     <div class="top-actions">
-      <span id="connection" class="status-pill">● Mod luar talian</span>
+      <span id="connection" class="status-pill">● Menyambung...</span>
+      <span id="userBadge" class="user-badge"></span>
       <button class="btn btn-light" id="backupBtn">Sandaran data</button>
+      <button class="btn btn-light" id="signOutBtn">Log keluar</button>
     </div>
   </header>
 
-  <div class="app-shell">
+  <div class="app-shell" id="appShell" hidden>
     <aside class="sidebar">
       <div class="side-label">PENGURUSAN DATA</div>
       <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
@@ -30,6 +57,7 @@
       <button class="nav-item" data-page="classes">▤ <span>Kelas</span></button>
       <button class="nav-item" data-page="subjects">◈ <span>Mata pelajaran</span></button>
       <button class="nav-item" data-page="settings">⚙ <span>Tetapan sekolah</span></button>
+      <button class="nav-item" data-page="users" id="usersNav" hidden>♧ <span>Kelulusan pengguna</span></button>
       <div class="side-label second">PENJADUALAN</div>
       <button class="nav-item disabled" title="Akan dibangunkan dalam Fasa 2">▦ <span>Jadual kelas</span><em>Fasa 2</em></button>
       <button class="nav-item disabled" title="Akan dibangunkan dalam Fasa 2">♙ <span>Jadual guru</span><em>Fasa 2</em></button>
@@ -105,6 +133,12 @@
         </section>
         <div class="notice">Tetapan awal: 15 waktu sehari. Keutamaan penjanaan jadual ialah mengisi slot waktu paling awal dahulu sebelum menggunakan slot yang lebih lewat. Waktu mula dan tempoh setiap waktu masih perlu ditetapkan.</div>
       </div>
+      <div id="page-users" class="page hidden">
+        <div class="page-heading"><div><p class="eyebrow">PENTADBIRAN</p><h1>Kelulusan Pengguna</h1><p class="muted">Semak permohonan akses guru sebelum memberi kebenaran.</p></div></div>
+        <section class="panel">
+          <div class="table-wrap"><table><thead><tr><th>Nama</th><th>E-mel</th><th>Status</th><th>Peranan</th><th>Tindakan</th></tr></thead><tbody id="userRows"><tr><td colspan="5" class="empty">Memuatkan pengguna...</td></tr></tbody></table></div>
+        </section>
+      </div>
     </main>
   </div>
 
@@ -118,6 +152,6 @@
   <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
   <input type="file" id="backupFile" accept=".json,application/json" hidden>
   <div id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

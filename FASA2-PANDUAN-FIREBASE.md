@@ -52,3 +52,28 @@ Ini ialah pakej asas integrasi backend Fasa 2. Ia belum bersambung ke projek Fir
 - `apiKey` Firebase untuk aplikasi web bukan kata laluan, tetapi Firestore Rules tetap wajib ketat.
 - Jangan ubah Rules kepada `allow read, write: if true`.
 - Semak senarai pengguna yang diluluskan secara berkala.
+
+
+## Integrasi aplikasi web — kemas kini ini
+1. Muat naik dan gantikan `index.html`, `app.js`, `sw.js`, dan `firebase/firebase-client.js` dalam repositori GitHub.
+2. Pastikan `firebase/firebase-config.js` wujud dengan konfigurasi Web App sebenar daripada Firebase Console.
+3. Pastikan `firebase/firebase-config.js` menggunakan `projectId: "smk-baling-jadual-waktu"`.
+4. GitHub Pages akan deploy semula selepas commit.
+
+## Aliran akaun pertama
+1. Buka laman GitHub Pages dan klik "Teruskan dengan Google".
+2. Log masuk menggunakan akaun Google pentadbir yang dipilih.
+3. Aplikasi akan mencipta profil `pending`. Dapatkan UID akaun itu di Firebase Console > Authentication > Users.
+4. Firestore > Data: cipta/kemas kini dokumen `users/{UID}` dan tetapkan `uid` (string), `email` (string), `displayName` (string), `role` = `admin` (string), `status` = `approved` (string). Pastikan document ID sama dengan UID.
+5. Log keluar dan log masuk semula. Akaun itu akan mendapat paparan pentadbir.
+
+## Aliran guru
+- Guru log masuk Google. Profil baharu disimpan sebagai `pending`.
+- Pentadbir membuka menu "Kelulusan pengguna" dalam aplikasi untuk meluluskan permohonan.
+- Guru diluluskan boleh membaca rekod. Hanya pentadbir boleh mengubah data induk.
+
+## Nota penting
+- Aplikasi menggunakan Firestore sebagai sumber data untuk versi integrasi ini; ia tidak lagi membaca IndexedDB lama.
+- Rekod setempat daripada Fasa 1 tidak dipindahkan secara automatik. Eksport sandaran lama boleh digunakan sebagai rujukan; fungsi pemulihan Firestore perlu dilakukan oleh pentadbir selepas akaun pentadbir aktif.
+- Uji menggunakan akaun pentadbir dan satu akaun guru ujian sebelum penggunaan sebenar.
+- Untuk PWA, selepas deploy baharu, lakukan hard refresh (Ctrl+Shift+R) atau tutup/buka semula aplikasi jika paparan lama masih dicache.

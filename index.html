@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b68">
+  <meta name="description" content="Sistem Pengurusan Jadual Waktu SMK Baling 2027">
+  <title>Jadual Waktu SMK BALING 2027</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">JW</div>
+      <div><strong>JADUAL WAKTU SMK BALING</strong><small>Pengurusan sesi 2027</small></div>
+    </div>
+    <div class="top-actions">
+      <span id="connection" class="status-pill">● Mod luar talian</span>
+      <button class="btn btn-light" id="backupBtn">Sandaran data</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">PENGURUSAN DATA</div>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="teachers">♙ <span>Guru</span></button>
+      <button class="nav-item" data-page="classes">▤ <span>Kelas</span></button>
+      <button class="nav-item" data-page="subjects">◈ <span>Mata pelajaran</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Tetapan sekolah</span></button>
+      <div class="side-label second">PENJADUALAN</div>
+      <button class="nav-item disabled" title="Akan dibangunkan dalam Fasa 2">▦ <span>Jadual kelas</span><em>Fasa 2</em></button>
+      <button class="nav-item disabled" title="Akan dibangunkan dalam Fasa 2">♙ <span>Jadual guru</span><em>Fasa 2</em></button>
+      <button class="nav-item disabled" title="Akan dibangunkan dalam Fasa 3">✦ <span>Jana automatik</span><em>Fasa 3</em></button>
+      <div class="sidebar-foot">Versi 0.1 · Fasa 1</div>
+    </aside>
+
+    <main class="main">
+      <div id="page-dashboard" class="page">
+        <div class="page-heading">
+          <div><p class="eyebrow">PUSAT KAWALAN</p><h1>Dashboard</h1><p class="muted">Mulakan dengan menyediakan data asas sekolah.</p></div>
+          <span class="year-tag">SESI 2027</span>
+        </div>
+        <section class="welcome">
+          <div><p class="eyebrow light">SISTEM BAHARU</p><h2>Selamat datang ke Sistem Jadual Waktu</h2><p>Lengkapkan data guru, kelas dan mata pelajaran sebelum penjanaan jadual dibangunkan.</p></div>
+          <div class="welcome-icon">2027</div>
+        </section>
+        <section class="stats">
+          <article class="stat-card"><span>Jumlah guru</span><strong id="countTeachers">0</strong><small>Rekod guru</small></article>
+          <article class="stat-card"><span>Jumlah kelas</span><strong id="countClasses">0</strong><small>Rekod kelas</small></article>
+          <article class="stat-card"><span>Mata pelajaran</span><strong id="countSubjects">0</strong><small>Rekod subjek</small></article>
+          <article class="stat-card"><span>Hari persekolahan</span><strong>5</strong><small>Ahad – Khamis (tetapan awal)</small></article>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><div><h3>Status persediaan</h3><p class="muted">Kemajuan penyediaan pangkalan data.</p></div></div>
+          <div class="progress-row"><span>Data asas</span><strong id="dataProgress">0 daripada 3 kategori diisi</strong></div>
+          <div class="progress"><i id="progressBar"></i></div>
+          <div class="quick-links">
+            <button class="quick-link" data-goto="teachers"><b>＋</b><span><strong>Daftar guru</strong><small>Nama dan kod guru</small></span></button>
+            <button class="quick-link" data-goto="classes"><b>＋</b><span><strong>Daftar kelas</strong><small>Tingkatan dan nama kelas</small></span></button>
+            <button class="quick-link" data-goto="subjects"><b>＋</b><span><strong>Daftar mata pelajaran</strong><small>Pekali waktu seminggu</small></span></button>
+          </div>
+        </section>
+        <div class="notice"><strong>Nota pembangunan:</strong> Fasa 1 menyediakan pangkalan data asas pada peranti ini. Penyegerakan awan dan akses ramai pengguna perlu dikonfigurasi sebelum penggunaan rasmi seluruh sekolah.</div>
+      </div>
+
+      <div id="page-teachers" class="page hidden">
+        <div class="page-heading"><div><p class="eyebrow">DATA INDUK</p><h1>Pengurusan Guru</h1><p class="muted">Daftar kod dan nama guru.</p></div><button class="btn btn-primary" id="addTeacher">＋ Tambah guru</button></div>
+        <section class="panel">
+          <div class="toolbar"><input id="teacherSearch" class="search" placeholder="Cari kod atau nama guru..."><button class="btn btn-outline" id="teacherCsv">Import CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Kod</th><th>Nama guru</th><th>Tindakan</th></tr></thead><tbody id="teacherRows"><tr><td colspan="3" class="empty">Belum ada rekod guru.</td></tr></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="page-classes" class="page hidden">
+        <div class="page-heading"><div><p class="eyebrow">DATA INDUK</p><h1>Pengurusan Kelas</h1><p class="muted">Daftar semua kelas Tingkatan 1 hingga 5.</p></div><button class="btn btn-primary" id="addClass">＋ Tambah kelas</button></div>
+        <section class="panel">
+          <div class="toolbar"><input id="classSearch" class="search" placeholder="Cari tingkatan atau nama kelas..."><button class="btn btn-outline" id="classCsv">Import CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Tingkatan</th><th>Kod kelas</th><th>Nama kelas</th><th>Tindakan</th></tr></thead><tbody id="classRows"><tr><td colspan="4" class="empty">Belum ada rekod kelas.</td></tr></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="page-subjects" class="page hidden">
+        <div class="page-heading"><div><p class="eyebrow">DATA INDUK</p><h1>Mata Pelajaran</h1><p class="muted">Tetapkan subjek dan bilangan waktu seminggu.</p></div><button class="btn btn-primary" id="addSubject">＋ Tambah subjek</button></div>
+        <section class="panel">
+          <div class="toolbar"><input id="subjectSearch" class="search" placeholder="Cari mata pelajaran..."><button class="btn btn-outline" id="subjectCsv">Import CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Kod subjek</th><th>Nama mata pelajaran</th><th>Tingkatan</th><th>Waktu / minggu</th><th>Tindakan</th></tr></thead><tbody id="subjectRows"><tr><td colspan="5" class="empty">Belum ada rekod mata pelajaran.</td></tr></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="page-settings" class="page hidden">
+        <div class="page-heading"><div><p class="eyebrow">KONFIGURASI</p><h1>Tetapan Sekolah</h1><p class="muted">Maklumat asas operasi jadual waktu.</p></div></div>
+        <section class="panel settings-grid">
+          <label>Nama sekolah<input id="schoolName" value="SMK Baling"></label>
+          <label>Tahun sesi<input id="schoolYear" type="number" value="2027"></label>
+          <label>Hari persekolahan<select id="schoolDays"><option value="5">5 hari · Ahad hingga Khamis</option><option value="6">6 hari</option></select></label>
+          <label>Hari pertama<select id="firstDay"><option>Ahad</option><option>Isnin</option></select></label>
+          <label>Bilangan waktu sehari<input id="slotsPerDay" type="number" min="1" max="15" value="15"></label>
+          <label>Keutamaan pengisian<select id="slotPriority"><option value="early">Penuhkan waktu awal dahulu</option></select></label>
+          <label>Waktu mula sekolah<input id="schoolStart" type="time"></label>
+          <label>Tempoh satu waktu (minit)<input id="periodMinutes" type="number" min="20" max="120" placeholder="Contoh: 30"></label>
+          <div class="full"><button class="btn btn-primary" id="saveSettings">Simpan tetapan</button></div>
+        </section>
+        <div class="notice">Tetapan awal: 15 waktu sehari. Keutamaan penjanaan jadual ialah mengisi slot waktu paling awal dahulu sebelum menggunakan slot yang lebih lewat. Waktu mula dan tempoh setiap waktu masih perlu ditetapkan.</div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="recordDialog">
+    <form method="dialog" id="recordForm">
+      <div class="dialog-head"><h3 id="dialogTitle">Tambah rekod</h3><button class="icon-btn" value="cancel" aria-label="Tutup">×</button></div>
+      <div id="dialogFields" class="form-fields"></div>
+      <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Batal</button><button class="btn btn-primary" id="saveRecord" value="default">Simpan rekod</button></div>
+    </form>
+  </dialog>
+  <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
